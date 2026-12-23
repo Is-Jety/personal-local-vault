@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal Knowledge Vault import observation",
+  "type": "object",
+  "required": ["schema_version", "batch_id", "provider", "account_alias", "imported_at",
+    "blob_sha256", "byte_size", "original_filename", "adapter", "parse_state",
+    "inventory", "records", "coverage", "warnings", "completeness_caveats"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "batch_id": {"type": "string", "pattern": "^batch_[0-9a-f]{64}$"},
+    "reader": {"type": "integer", "minimum": 1},
+    "provider": {"enum": ["chatgpt", "claude", "claude-code", "codex", "deepseek", "file", "generic", "google-keep"]},
+    "account_alias": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"},
+    "imported_at": {"type": "string", "format": "date-time"},
+    "blob_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "byte_size": {"type": "integer", "minimum": 0},
+    "original_filename": {"type": "string"},
+    "adapter": {"type": "object", "required": ["name", "version"]},
+    "parse_state": {"enum": ["parsed", "partial", "quarantined", "unsupported", "manifest_only"]},
+    "inventory": {"type": "array", "items": {"type": "object",
+      "required": ["entry", "byte_size", "disposition"]}},
+    "records": {"type": "array", "items": {"type": "object",
+      "required": ["locator", "disposition"]}},
+    "coverage": {"type": "object", "required": ["discovered", "parsed", "duplicate",
+      "quarantined", "skipped", "messages", "branches", "attachments"]},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "completeness_caveats": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,6 @@
+# Archive runtime and test lock. No third-party dependencies.
+# Verified interpreter: CPython 3.14.7 (Windows x64).
+# Source-mode execution does not load the optional packaging backend.
+# Vault tools use the locally installed MIT-licensed PyYAML==6.0.5.
+# The optional MCP environment uses the separate hashed requirements-mcp.lock.
+# The optional extraction profile reuses its locked jsonschema==4.26.0 and PyYAML.

@@ -1,0 +1,20 @@
+schema_version = 1
+data_root = "../private-data"
+offline = true
+default_sensitivity = "private"
+
+[import]
+max_archive_bytes = 53687091200
+max_expanded_bytes = 107374182400
+max_members = 250000
+max_ratio = 200
+max_depth = 32
+max_record_bytes = 16777216
+max_records = 250000
+
+[source]
+allow_read = false
+
+[privacy]
+allow_external = false
+allow_sync = false

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "synthetic-c-001", "title": "Garden sensor mock design",
+    "create_time": 1767225600, "update_time": 1767225670, "current_node": "better",
+    "mapping": {
+      "better": {
+        "id": "better", "parent": "prompt", "children": [],
+        "message": {"id": "assistant-b", "author": {"role": "assistant"}, "create_time": 1767225670,
+          "content": {"content_type": "code", "language": "python", "text": "value = 21\r\nprint(value)"},
+          "metadata": {"citations": [{"url": "https://example.invalid/fictional"}]}}
+      },
+      "root": {"id": "root", "parent": null, "children": ["prompt"], "message": null},
+      "prompt": {
+        "id": "prompt", "parent": "root", "children": ["initial", "better"],
+        "message": {"id": "user-a", "author": {"role": "user"},
+          "content": {"content_type": "multimodal_text", "parts": ["Keep the café at 21 °C. 🌱",
+            {"content_type": "image_asset_pointer", "asset_pointer": "file-service://synthetic-image"}]},
+          "metadata": {"attachments": [{"id": "synthetic-image", "name": "synthetic.png"}]}}
+      },
+      "initial": {
+        "id": "initial", "parent": "prompt", "children": [],
+        "message": {"id": "assistant-a", "author": {"role": "assistant"},
+          "content": {"content_type": "text", "parts": ["An early alternative.\r\nKeep this branch."]}}
+      }
+    }
+  }
+]

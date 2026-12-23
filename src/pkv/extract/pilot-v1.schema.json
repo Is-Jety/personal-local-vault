@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["candidates", "no_relevant_knowledge_reason"],
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "title", "summary", "claims", "uncertainties"],
+        "properties": {
+          "type": {"enum": ["project", "idea", "concept", "research", "decision", "question", "requirement"]},
+          "title": {"type": "string", "minLength": 1, "maxLength": 90},
+          "summary": {"type": "string", "minLength": 1, "maxLength": 280},
+          "uncertainties": {"type": "array", "maxItems": 2, "items": {"type": "string", "minLength": 1, "maxLength": 170}},
+          "claims": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "kind", "confidence", "evidence"],
+              "properties": {
+                "text": {"type": "string", "minLength": 1, "maxLength": 240},
+                "kind": {"enum": ["user_intent", "user_decision", "user_observation", "assistant_suggestion", "assistant_claim", "external_reference", "inference"]},
+                "confidence": {"enum": ["low", "medium", "high"]},
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["slot", "quote"],
+                    "properties": {
+                      "slot": {"type": "integer", "minimum": 0},
+                      "quote": {"type": "string", "minLength": 8, "maxLength": 180}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "no_relevant_knowledge_reason": {"type": ["string", "null"], "maxLength": 180}
+  }
+}

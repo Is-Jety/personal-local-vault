@@ -1,0 +1,14 @@
+[
+  {
+    "uuid": "synthetic-claude-001", "name": "Fictional mosaic",
+    "created_at": "2026-01-02T02:00:00+01:00", "updated_at": "2026-01-02T02:10:00+01:00",
+    "chat_messages": [
+      {"uuid": "claude-user-1", "sender": "human", "created_at": "2026-01-02T02:00:00+01:00",
+        "text": "Use three blue tiles.", "attachments": [{"file_name": "mock.png"}]},
+      {"uuid": "claude-assistant-1", "sender": "assistant",
+        "content": [{"type": "text", "text": "Agreed.\n"},
+          {"type": "tool_use", "name": "synthetic-planner", "input": {"n": 3}},
+          {"type": "unrecognized_demo", "synthetic_data": true}]}
+    ]
+  }
+]

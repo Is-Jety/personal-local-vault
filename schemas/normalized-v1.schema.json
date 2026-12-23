@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal Knowledge Vault conversation revision",
+  "type": "object",
+  "required": ["schema_version", "provider", "account_alias", "source_id", "revision_id",
+    "native_conversation_id", "title", "created_at", "updated_at", "imported_at",
+    "completeness", "active_leaf_id", "messages", "attachments", "warnings"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "provider": {"enum": ["chatgpt", "claude", "claude-code", "codex", "deepseek", "file", "generic", "google-keep"]},
+    "account_alias": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"},
+    "source_id": {"pattern": "^src_[0-9a-f-]{36}$", "type": "string"},
+    "revision_id": {"pattern": "^rev_[0-9a-f]{64}$", "type": "string"},
+    "native_conversation_id": {"type": ["string", "null"]},
+    "title": {"type": ["string", "null"]},
+    "created_at": {"type": ["string", "null"], "format": "date-time"},
+    "updated_at": {"type": ["string", "null"], "format": "date-time"},
+    "imported_at": {"type": "string", "format": "date-time"},
+    "completeness": {"enum": ["partial", "unknown", "complete"]},
+    "active_leaf_id": {"anyOf": [{"$ref": "#/$defs/messageId"}, {"type": "null"}]},
+    "messages": {"type": "array", "items": {"$ref": "#/$defs/message"}},
+    "attachments": {"type": "array", "items": {"type": "object"}},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "messageId": {"type": "string", "pattern": "^msg_[0-9a-f-]{36}$"},
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "locator": {
+      "type": "object", "required": ["entry"],
+      "anyOf": [{"required": ["json_pointer"]}, {"required": ["byte_span"]}],
+      "properties": {
+        "entry": {"type": "string"},
+        "json_pointer": {"type": "string", "pattern": "^(?:/|$)"},
+        "byte_span": {"type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "integer", "minimum": 0}},
+        "batch_id": {"type": "string"}
+      }
+    },
+    "message": {
+      "type": "object",
+      "required": ["message_id", "native_message_id", "parent_ids", "ordinal", "role",
+        "created_at", "parts", "raw_locator", "content_sha256"],
+      "properties": {
+        "message_id": {"$ref": "#/$defs/messageId"},
+        "native_message_id": {"type": ["string", "null"]},
+        "parent_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/messageId"}},
+        "ordinal": {"type": "integer", "minimum": 0},
+        "role": {"enum": ["user", "assistant", "system", "tool", "unknown"]},
+        "created_at": {"type": ["string", "null"], "format": "date-time"},
+        "parts": {"type": "array", "items": {
+          "type": "object", "required": ["type"],
+          "properties": {"type": {"enum": ["text", "code", "image_reference", "audio_reference",
+            "file_reference", "tool_data", "unknown"]}, "text": {"type": "string"}}
+        }},
+        "raw_locator": {"$ref": "#/$defs/locator"},
+        "content_sha256": {"$ref": "#/$defs/sha"}
+      }
+    }
+  }
+}

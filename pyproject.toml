@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-knowledge-vault"
+version = "0.1.0"
+description = "Local, model-independent knowledge vault"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+vault = ["PyYAML==6.0.5"]
+mcp = ["mcp==2.4.0", "PyYAML==6.0.5"]
+books = ["PyYAML==6.0.5", "pypdfium2==5.16.0"]
+extraction = ["jsonschema==4.26.0", "PyYAML==6.0.5"]
+
+[project.scripts]
+pkv = "pkv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"pkv" = ["filing-guide.md"]
+"pkv.books" = ["ocr.ps1"]
+"pkv.extract" = ["*.json"]
